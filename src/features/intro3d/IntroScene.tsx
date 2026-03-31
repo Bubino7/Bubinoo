@@ -1,16 +1,62 @@
-export function IntroScene() {
-  // TODO(INTRO-01): load logo model / fallback geometry
-  // TODO(INTRO-02): spawn football + bounce in animation
-  // TODO(INTRO-04): render goal + goalkeeper placeholder rig
-  // TODO(INTRO-05): clickable left/right zones for user kick choice
-  // TODO(INTRO-08): add loading manager + progress UI
-  // TODO(INTRO-09): mobile fallback (reduced effects / skip intro)
-  // TODO(INTRO-10): performance budget (texture sizes, DPR clamp, shadows)
+import { Suspense } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls, Environment, ContactShadows } from '@react-three/drei';
+import type { IntroState, KickDirection } from './types';
+import { useCameraController } from './camera.controller';
+import { Ball, Goalkeeper, GoalPlaceholder, LogoPlaceholder } from './SceneObjects';
+
+interface IntroSceneProps {
+  state: IntroState;
+  direction: KickDirection;
+  reducedMotion?: boolean;
+}
+
+// Separate component for the 3D content so it can use R3F hooks
+function SceneContent({ state, direction, reducedMotion = false }: IntroSceneProps) {
+  // Use custom camera logic
+  useCameraController(state, reducedMotion);
 
   return (
-    <div className="intro-scene-placeholder" style={{ border: '2px dashed #ccc', padding: '2rem', textAlign: 'center' }}>
-      <p>[R3F Canvas Placeholder]</p>
-      <p>3D Intro Scene will be rendered here.</p>
+    <>
+      <ambientLight intensity={0.5} />
+      <directionalLight position={[10, 10, 5]} intensity={1} castShadow />
+
+      <LogoPlaceholder />
+      <GoalPlaceholder />
+      <Goalkeeper state={state} direction={direction} />
+      <Ball state={state} direction={direction} />
+
+      {/* Ground and shadows */}
+      <ContactShadows resolution={512} scale={20} blur={2} opacity={0.4} far={10} color="#000000" />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow position={[0, -0.01, 0]}>
+        <planeGeometry args={[100, 100]} />
+        <meshStandardMaterial color="#4ade80" /> {/* Pitch green */}
+      </mesh>
+
+      {/* TODO(INTRO-05): clickable left/right zones for user kick choice */}
+      {/* TODO(INTRO-10): performance budget (texture sizes, DPR clamp, shadows) */}
+      {/* TODO(INTRO-11): replace placeholder meshes with GLB assets */}
+      
+      <Environment preset="city" />
+
+      {/* OrbitControls len pre dev debug - could be hidden in production */}
+      {import.meta.env.DEV && (
+        <OrbitControls makeDefault enabled={false} /> // disabled by default so it doesn't fight our script
+      )}
+    </>
+  );
+}
+
+export function IntroScene(props: IntroSceneProps) {
+  return (
+    <div className="intro-scene-wrapper" style={{ width: '100vw', height: '100vh', overflow: 'hidden' }}>
+      {/* TODO(INTRO-08): add loading manager + progress UI */}
+      {/* TODO(INTRO-15): loading screen tied to asset manager */}
+      <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 2, 8], fov: 45 }}>
+        <Suspense fallback={null}>
+          <SceneContent {...props} />
+        </Suspense>
+      </Canvas>
     </div>
   );
 }

@@ -1,7 +1,40 @@
-// TODO(INTRO-06): trigger goalkeeper left/right jump animation
-// TODO(INTRO-07): ball catch event + transition to /home
+import { useState, useCallback } from 'react';
+import type { IntroState, KickDirection } from './types';
 
-export function handleKickInteraction(direction: 'left' | 'right') {
-  // Logic to handle kick interaction, update state, and trigger animations
-  console.log(`Ball kicked to the ${direction}`);
+export function useIntroStateMachine() {
+  const [state, setState] = useState<IntroState>('idle');
+  const [direction, setDirection] = useState<KickDirection>(null);
+
+  const startIntro = useCallback(() => {
+    if (state === 'idle') {
+      setState('awaitingChoice');
+    }
+  }, [state]);
+
+  const handleKickInteraction = useCallback((dir: 'left' | 'right') => {
+    if (state !== 'awaitingChoice') return; // Guard to prevent spamming
+    
+    setDirection(dir);
+    setState('shotInProgress');
+    
+    // Simulate the sequence of events
+    setTimeout(() => {
+      setState('saveMoment');
+      
+      setTimeout(() => {
+        setState('transitionToHome');
+      }, 1500); // 1.5s for save moment
+      
+    }, 1500); // 1.5s for the shot to reach the goal
+
+  }, [state]);
+
+  return {
+    state,
+    setState,
+    direction,
+    setDirection,
+    startIntro,
+    handleKickInteraction
+  };
 }
