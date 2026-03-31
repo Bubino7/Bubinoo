@@ -1,13 +1,16 @@
-import { Link } from "react-router-dom";
+import { PageContainer } from "../components/shared/PageContainer";
+import { Section } from "../components/shared/Section";
+import { IntroScene } from "../features/intro3d/IntroScene";
 
 export function IntroPage() {
+  // TODO: Add full-screen wrapper for R3F canvas
+  // TODO: Implement "Skip Intro" button for returning users
+  
   return (
-    <div style={{ textAlign: 'center', marginTop: '4rem' }}>
-      <h2>Welcome to my Intro</h2>
-      <p>This is the starting point of the portfolio.</p>
-      <Link to="/home" style={{ display: 'inline-block', marginTop: '1rem', padding: '0.5rem 1rem', background: '#0070f3', color: '#fff', borderRadius: '4px' }}>
-        Go to Home
-      </Link>
-    </div>
+    <PageContainer className="intro-page">
+      <Section id="intro-scene-wrapper">
+        <IntroScene />
+      </Section>
+    </PageContainer>
   );
 }
