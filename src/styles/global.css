@@ -87,6 +87,19 @@ a {
 }
 
 /* Base styles for the shared UI scaffold */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-fade-in {
+  animation: pageFadeIn 1s ease-in-out forwards;
+}
+
 .app-layout {
   display: flex;
   flex-direction: column;
@@ -145,6 +158,16 @@ a {
 }
 
 /* Intro Page specific styles */
+.mobile-only-btn {
+  display: flex;
+}
+
+@media (min-width: 768px) {
+  .mobile-only-btn {
+    display: none !important;
+  }
+}
+
 .skip-intro-btn {
   padding: 0.5rem 1rem;
   background: transparent;

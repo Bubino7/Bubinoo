@@ -3,7 +3,7 @@ import { Navbar } from "./shared/Navbar";
 
 export function AppLayout() {
   return (
-    <div className="app-layout">
+    <div className="app-layout page-fade-in">
       <header className="app-header">
         <Navbar />
       </header>

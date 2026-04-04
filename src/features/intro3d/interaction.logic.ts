@@ -1,9 +1,10 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import type { IntroState, KickDirection } from './types';
 
 export function useIntroStateMachine() {
   const [state, setState] = useState<IntroState>('introAnimation');
   const [direction, setDirection] = useState<KickDirection>(null);
+  const isKicking = useRef(false);
 
   const startIntro = useCallback(() => {
     if (state === 'introAnimation') {
@@ -15,21 +16,38 @@ export function useIntroStateMachine() {
     }
   }, [state]);
 
-  const handleKickInteraction = useCallback((dir: 'left' | 'right') => {
-    if (state !== 'awaitingChoice') return; // Guard to prevent spamming
+  const handleKickInteraction = useCallback((dir: KickDirection) => {
+    if (state !== 'awaitingChoice' || isKicking.current) return; // Guard to prevent spamming
+    isKicking.current = true; // Lock interactions
     
     setDirection(dir);
     setState('shotInProgress');
     
-    // Simulate the sequence of events
-    setTimeout(() => {
-      setState('saveMoment');
+    const isMiss = dir === 'missLeft' || dir === 'missRight' || dir === 'missOverLeft' || dir === 'missOverRight';
+    
+    if (isMiss) {
+      // Miss sequence
+      setTimeout(() => {
+        setState('missMoment'); // Text fades in slightly earlier
+      }, 900); 
       
       setTimeout(() => {
-        setState('transitionToHome');
-      }, 1500); // 1.5s for save moment
-      
-    }, 1500); // 1.5s for the shot to reach the goal
+        setState('idle'); // Text fades out, ball & camera slowly reset
+        setDirection(null); 
+        setTimeout(() => {
+          setState('awaitingChoice'); // Ready for next kick
+          isKicking.current = false; // Unlock interactions
+        }, 2000); // 2s to let ball return smoothly
+      }, 3500); // 1500ms flight + 2000ms reading text
+    } else {
+      // Success sequence (no replays)
+      setTimeout(() => {
+        setState('saveMoment'); // Camera accelerates zooming in
+        setTimeout(() => {
+          setState('transitionToHome'); // Fade to black
+        }, 1500); // Wait 1.5s for zoom in before fading to black
+      }, 1500); // Initial ball flight time
+    }
 
   }, [state]);
 

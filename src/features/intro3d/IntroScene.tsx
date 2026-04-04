@@ -3,18 +3,19 @@ import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Environment, ContactShadows } from '@react-three/drei';
 import type { IntroState, KickDirection } from './types';
 import { useCameraController } from './camera.controller';
-import { Ball, Goalkeeper, GoalPlaceholder, LogoPlaceholder } from './SceneObjects';
+import { Ball, Goalkeeper, GoalPlaceholder, LogoPlaceholder, AimingSystem } from './SceneObjects';
 
 interface IntroSceneProps {
   state: IntroState;
   direction: KickDirection;
   reducedMotion?: boolean;
+  onKick?: (dir: KickDirection) => void;
 }
 
 // Separate component for the 3D content so it can use R3F hooks
-function SceneContent({ state, direction, reducedMotion = false }: IntroSceneProps) {
+function SceneContent({ state, direction, reducedMotion = false, onKick }: IntroSceneProps) {
   // Use custom camera logic
-  useCameraController(state, reducedMotion);
+  useCameraController(state, direction, reducedMotion);
 
   return (
     <>
@@ -26,6 +27,7 @@ function SceneContent({ state, direction, reducedMotion = false }: IntroScenePro
       <GoalPlaceholder />
       <Goalkeeper state={state} direction={direction} />
       <Ball state={state} direction={direction} />
+      <AimingSystem state={state} onKick={onKick} />
 
       {/* Ground and shadows */}
       <ContactShadows resolution={512} scale={20} blur={2} opacity={0.4} far={10} color="#000000" />
