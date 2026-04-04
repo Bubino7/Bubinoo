@@ -1,11 +1,20 @@
 /* Minimal Design System */
 :root {
-  /* Colors */
-  --color-bg: #f9f9f9;
-  --color-text: #333333;
-  --color-primary: #0070f3;
-  --color-border: #eaeaea;
+  /* Colors - Light Theme Fallback (not strictly needed as dark is default, but good practice) */
+  --color-bg: #f5f0eb;
+  --color-bg-elevated: #ffffff;
+  --color-text: #2c241b;
+  --color-text-muted: #6b5c4d;
+  --color-accent: #8b6b4a;
+  --color-accent-soft: #c19a6b;
+  --color-border: #d4c4b7;
+  --color-button-bg: #8b6b4a;
+  --color-button-text: #ffffff;
+  --color-button-hover: #6b5239;
   
+  /* Primary alias for legacy */
+  --color-primary: var(--color-accent);
+
   /* Spacing */
   --space-xs: 0.5rem;
   --space-sm: 1rem;
@@ -29,12 +38,33 @@
   --z-overlay: 2000;
 }
 
-/* TODO: Add theme variants (dark/light/accent modes) via data-theme attribute */
+/* Dark Theme - Derived manually from Logo colors (Cream/Brown accents) */
+/* 
+ * Palette documentation:
+ * bg: #161210 - Deepest brown/black from shadow/contrast
+ * bg-elevated: #241d1a - Slightly lighter dark brown
+ * text: #f4ebe1 - Cream/ivory highlight from logo text/brights
+ * text-muted: #a89f91 - Dimmed cream for secondary text
+ * accent: #c19a6b - Distinctive camel/golden brown from logo
+ * accent-soft: #8b6b4a - Deeper brown accent
+ * border: #3e352e - Subtle separator line
+ * button-bg: #c19a6b - Accent color for buttons
+ * button-text: #161210 - Dark text on bright button
+ * button-hover: #d4b28c - Lighter hover state for accent
+ */
 [data-theme='dark'] {
-  --color-bg: #121212;
-  --color-text: #f5f5f5;
-  --color-border: #333333;
-  --color-primary: #3291ff;
+  --color-bg: #161210;
+  --color-bg-elevated: #241d1a;
+  --color-text: #f4ebe1;
+  --color-text-muted: #a89f91;
+  --color-accent: #c19a6b;
+  --color-accent-soft: #8b6b4a;
+  --color-border: #3e352e;
+  --color-button-bg: #c19a6b;
+  --color-button-text: #161210;
+  --color-button-hover: #d4b28c;
+  
+  --color-primary: var(--color-accent);
 }
 
 * {
@@ -112,4 +142,24 @@ a {
 .section-title {
   margin-bottom: var(--space-sm);
   font-size: 1.5rem;
+}
+
+/* Intro Page specific styles */
+.skip-intro-btn {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  opacity: 0.2;
+  transition: all 0.3s ease;
+}
+
+.skip-intro-btn:hover {
+  opacity: 1;
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(4px);
 }

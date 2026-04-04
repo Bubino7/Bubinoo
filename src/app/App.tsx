@@ -9,12 +9,11 @@ import { MiniGamePage } from "../pages/MiniGamePage";
 const router = createBrowserRouter([
   {
     path: "/",
+    element: <IntroPage />
+  },
+  {
     element: <AppLayout />,
     children: [
-      {
-        index: true,
-        element: <IntroPage />
-      },
       {
         path: "home",
         element: <HomePage />

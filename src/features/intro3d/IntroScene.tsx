@@ -18,10 +18,11 @@ function SceneContent({ state, direction, reducedMotion = false }: IntroScenePro
 
   return (
     <>
+      <fog attach="fog" args={['#161210', 8, 25]} />
       <ambientLight intensity={0.5} />
       <directionalLight position={[10, 10, 5]} intensity={1} castShadow />
 
-      <LogoPlaceholder />
+      <LogoPlaceholder state={state} />
       <GoalPlaceholder />
       <Goalkeeper state={state} direction={direction} />
       <Ball state={state} direction={direction} />
@@ -30,7 +31,7 @@ function SceneContent({ state, direction, reducedMotion = false }: IntroScenePro
       <ContactShadows resolution={512} scale={20} blur={2} opacity={0.4} far={10} color="#000000" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow position={[0, -0.01, 0]}>
         <planeGeometry args={[100, 100]} />
-        <meshStandardMaterial color="#4ade80" /> {/* Pitch green */}
+        <meshStandardMaterial color="#0f2614" transparent opacity={0.6} /> {/* Pitch green */}
       </mesh>
 
       {/* TODO(INTRO-05): clickable left/right zones for user kick choice */}

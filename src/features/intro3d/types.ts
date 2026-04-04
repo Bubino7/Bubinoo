@@ -1,4 +1,4 @@
-export type IntroState = "idle" | "awaitingChoice" | "shotInProgress" | "saveMoment" | "transitionToHome" | "done";
+export type IntroState = "introAnimation" | "idle" | "awaitingChoice" | "shotInProgress" | "saveMoment" | "transitionToHome" | "done";
 export type KickDirection = "left" | "right" | null;
 
 export interface IntroContextType {

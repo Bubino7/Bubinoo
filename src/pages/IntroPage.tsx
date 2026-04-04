@@ -66,7 +66,7 @@ export function IntroPage() {
   // TODO(INTRO-16): touch gesture controls variant
 
   return (
-    <div style={{ position: 'relative', width: '100vw', height: '100vh', overflow: 'hidden', backgroundColor: '#000' }}>
+    <div style={{ position: 'relative', width: '100vw', height: '100vh', overflow: 'hidden', backgroundColor: 'var(--color-bg)' }}>
       
       {/* The 3D Canvas */}
       <IntroScene state={state} direction={direction} reducedMotion={reducedMotion} />
@@ -88,16 +88,8 @@ export function IntroPage() {
       >
         <div style={{ display: 'flex', justifyContent: 'flex-end', pointerEvents: 'auto' }}>
           <button 
+            className="skip-intro-btn"
             onClick={() => navigate('/home')}
-            style={{
-              padding: '0.5rem 1rem',
-              background: 'rgba(255, 255, 255, 0.2)',
-              color: 'white',
-              border: '1px solid rgba(255, 255, 255, 0.4)',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              backdropFilter: 'blur(4px)'
-            }}
           >
             Skip Intro
           </button>
@@ -116,12 +108,13 @@ export function IntroPage() {
                 padding: '1rem 2rem',
                 fontSize: '1.25rem',
                 fontWeight: 'bold',
-                backgroundColor: 'white',
-                color: 'black',
+                backgroundColor: 'var(--color-button-bg)',
+                color: 'var(--color-button-text)',
                 border: 'none',
                 borderRadius: '8px',
                 cursor: 'pointer',
-                boxShadow: '0 4px 6px rgba(0, 0, 0, 0.3)'
+                boxShadow: '0 4px 6px rgba(0, 0, 0, 0.3)',
+                transition: 'background-color 0.2s ease'
               }}
             >
               Kick Left
@@ -132,12 +125,13 @@ export function IntroPage() {
                 padding: '1rem 2rem',
                 fontSize: '1.25rem',
                 fontWeight: 'bold',
-                backgroundColor: 'white',
-                color: 'black',
+                backgroundColor: 'var(--color-button-bg)',
+                color: 'var(--color-button-text)',
                 border: 'none',
                 borderRadius: '8px',
                 cursor: 'pointer',
-                boxShadow: '0 4px 6px rgba(0, 0, 0, 0.3)'
+                boxShadow: '0 4px 6px rgba(0, 0, 0, 0.3)',
+                transition: 'background-color 0.2s ease'
               }}
             >
               Kick Right

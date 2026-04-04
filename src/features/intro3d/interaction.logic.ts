@@ -2,11 +2,15 @@ import { useState, useCallback } from 'react';
 import type { IntroState, KickDirection } from './types';
 
 export function useIntroStateMachine() {
-  const [state, setState] = useState<IntroState>('idle');
+  const [state, setState] = useState<IntroState>('introAnimation');
   const [direction, setDirection] = useState<KickDirection>(null);
 
   const startIntro = useCallback(() => {
-    if (state === 'idle') {
+    if (state === 'introAnimation') {
+      setTimeout(() => {
+        setState('awaitingChoice');
+      }, 3000); // 3s of intro animation before camera pans down
+    } else if (state === 'idle') {
       setState('awaitingChoice');
     }
   }, [state]);
