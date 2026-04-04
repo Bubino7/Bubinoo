@@ -113,12 +113,31 @@ export function IntroPage() {
           boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
           textAlign: 'center',
           pointerEvents: 'none',
-          opacity: state === 'missMoment' ? 1 : 0,
-          transition: 'opacity 1s ease-in-out',
-          zIndex: 10
+          opacity: state === 'missMoment' || state === 'missCover' ? 1 : 0,
+          transition: 'opacity 0.4s ease-out',
+          zIndex: 45
         }}>
           Come on.. You can do better. Try again!
         </div>
+
+        {/* Hides ball/GK/camera reset after a miss */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: 'var(--color-bg)',
+            opacity: state === 'missCover' || state === 'idle' ? 1 : 0,
+            transition:
+              state === 'missCover' || state === 'idle'
+                ? 'opacity 0.12s ease-in'
+                : 'opacity 0.35s ease-out',
+            pointerEvents: 'none',
+            zIndex: 40
+          }}
+        />
 
         {/* Global fade out overlay to home page */}
         <div style={{

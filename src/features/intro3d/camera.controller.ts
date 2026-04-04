@@ -48,6 +48,7 @@ export function useCameraController(state: IntroState, direction: KickDirection,
         targetLookAt = NORMAL_LOOK_AT;
         break;
       case 'missMoment':
+      case 'missCover':
         targetPos = MISS_POS;
         targetLookAt = NORMAL_LOOK_AT;
         break;

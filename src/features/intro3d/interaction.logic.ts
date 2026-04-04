@@ -26,19 +26,17 @@ export function useIntroStateMachine() {
     const isMiss = dir === 'missLeft' || dir === 'missRight' || dir === 'missOverLeft' || dir === 'missOverRight';
     
     if (isMiss) {
-      // Miss sequence
+      setTimeout(() => setState('missMoment'), 500);
+      // Message stays on screen, then missCover overlaps the tail of the toast
+      setTimeout(() => setState('missCover'), 1600);
       setTimeout(() => {
-        setState('missMoment'); // Text fades in slightly earlier
-      }, 900); 
-      
+        setState('idle');
+        setDirection(null);
+      }, 1780);
       setTimeout(() => {
-        setState('idle'); // Text fades out, ball & camera slowly reset
-        setDirection(null); 
-        setTimeout(() => {
-          setState('awaitingChoice'); // Ready for next kick
-          isKicking.current = false; // Unlock interactions
-        }, 2000); // 2s to let ball return smoothly
-      }, 3500); // 1500ms flight + 2000ms reading text
+        setState('awaitingChoice');
+        isKicking.current = false;
+      }, 2680);
     } else {
       // Success sequence (no replays)
       setTimeout(() => {
