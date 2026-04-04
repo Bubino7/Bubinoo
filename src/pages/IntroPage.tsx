@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { PageContainer } from "../components/shared/PageContainer";
 import { IntroScene } from "../features/intro3d/IntroScene";
 import { useIntroStateMachine } from '../features/intro3d/interaction.logic';
 
-export function IntroPage() {
+type IntroPageProps = {
+  /** Called after successful kick + fade, Skip, or WebGL fallback — reveals main app at current URL. */
+  onComplete: () => void;
+};
+
+export function IntroPage({ onComplete }: IntroPageProps) {
   const { state, direction, startIntro, handleKickInteraction } = useIntroStateMachine();
-  const navigate = useNavigate();
   const [webglSupported, setWebglSupported] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [fadeToBlack, setFadeToBlack] = useState(false);
@@ -31,17 +34,15 @@ export function IntroPage() {
     return () => mediaQuery.removeEventListener('change', listener);
   }, []);
 
-  // Handle transition to home
-  // TODO(INTRO-07): ball catch event + transition to /home
   useEffect(() => {
     if (state === 'transitionToHome') {
       setFadeToBlack(true);
       const timer = setTimeout(() => {
-        navigate('/home');
-      }, 1000); // 1 second fade before navigate
+        onComplete();
+      }, 1000);
       return () => clearTimeout(timer);
     }
-  }, [state, navigate]);
+  }, [state, onComplete]);
 
   // Start intro automatically only ONCE on mount
   useEffect(() => {
@@ -55,7 +56,7 @@ export function IntroPage() {
         <h1 className="text-3xl font-bold mb-4">Welcome to Bubinoo Portfolio</h1>
         <p className="mb-8 text-gray-400">3D experience is not supported on your device.</p>
         <button
-          onClick={() => navigate('/home')}
+          onClick={() => onComplete()}
           className="px-6 py-3 bg-blue-600 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
         >
           Continue to Home
@@ -92,7 +93,7 @@ export function IntroPage() {
         <div style={{ display: 'flex', justifyContent: 'flex-end', pointerEvents: 'auto' }}>
           <button
             className="skip-intro-btn"
-            onClick={() => navigate('/home')}
+            onClick={() => onComplete()}
           >
             Skip Intro
           </button>
